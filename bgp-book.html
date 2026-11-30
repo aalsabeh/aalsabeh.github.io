@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BGP: A Hands-on Approach · Labs</title>
+  <meta name="description" content="How to run the hands-on labs for the book Border Gateway Protocol: A Hands-on Approach, locally in a virtual machine or in the Academic Cloud." />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    .options { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
+    .option { display: flex; flex-direction: column; }
+    .option .num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 2rem; height: 2rem; border-radius: 50%; font-weight: 700; color: #fff;
+      background: linear-gradient(135deg, var(--blue), var(--cyan)); margin-bottom: .75rem;
+    }
+    .option .best { color: var(--muted); font-size: .92rem; margin: 0 0 1rem; }
+    .option ol { padding-left: 1.2rem; margin: 0 0 1.25rem; }
+    .option ol li { margin-bottom: .45rem; }
+    .option .btn-row { margin-top: auto; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+      font-size: .88em; background: var(--bg-soft); color: var(--blue-dark);
+      padding: .1rem .35rem; border-radius: .35rem;
+    }
+    .creds { width: 100%; border-collapse: collapse; font-size: .92rem; margin: .25rem 0 1.25rem; }
+    .creds th, .creds td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--border); }
+    .creds th { color: var(--muted); font-weight: 600; }
+    .note { font-size: .88rem; color: var(--muted); margin: .75rem 0 0; }
+    .labs { columns: 2 20rem; column-gap: 2rem; padding-left: 0; list-style: none; margin: 0; }
+    .labs li { break-inside: avoid; padding: .3rem 0; border-bottom: 1px solid var(--border); }
+    .labs .ch { color: var(--blue-dark); font-weight: 700; margin-top: .6rem; border-bottom: none; }
+    .labs .ch:first-child { margin-top: 0; }
+  </style>
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="container">
+      <a class="brand" href="index.html"><span class="dot"></span> Ali AlSabeh</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="teaching.html">Teaching</a>
+        <a href="activities.html">Activities</a>
+        <a href="bgp-book.html" class="active">BGP Book</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" style="padding-bottom: 2.5rem;">
+    <div class="container" style="flex-direction: column; align-items: flex-start; gap:.5rem;">
+      <h1 style="margin-bottom:0;">Border Gateway Protocol: A Hands-on Approach</h1>
+      <p class="subtitle" style="color: var(--blue-dark); font-weight: 600; margin: 0;">Ali AlSabeh, Jose Gomez, Elie Kfoury, Ali Mazloum, and Jorge Crichigno · CRC Press</p>
+      <p class="lead" style="color: var(--muted); max-width: 44rem;">The book comes with 24 hands-on labs built on Mininet and FRR. You can run them in two ways: on your own computer using a virtual machine, or in the Academic Cloud with nothing to install.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section style="margin-top: 1.5rem;">
+      <h2>Choose How to Run the Labs</h2>
+      <p class="section-sub">Both options give you the same lab environment, so the steps in each lab manual are identical.</p>
+
+      <div class="options">
+        <!-- Option 1: Local VM -->
+        <article class="card option" id="vm">
+          <span class="num">1</span>
+          <h3>Run Locally in a Virtual Machine</h3>
+          <p class="best">Free. Works on your own computer, including offline.</p>
+          <ol>
+            <li>Install <a href="https://www.virtualbox.org/wiki/Downloads" target="_blank" rel="noopener">Oracle VirtualBox</a> (or VMware Workstation / Fusion).</li>
+            <li>Download the lab virtual machine (<code>.ova</code> file) using the button below. The file is large, so use a stable connection.</li>
+            <li>In VirtualBox, choose <strong>File → Import Appliance</strong>, select the <code>.ova</code> file, and click <strong>Import</strong>. In VMware, choose <strong>File → Open</strong>.</li>
+            <li>Start the virtual machine and log in with the credentials below.</li>
+            <li>Open the lab manual from the book and follow it step by step.</li>
+          </ol>
+          <table class="creds">
+            <thead><tr><th>Device</th><th>Account</th><th>Password</th></tr></thead>
+            <tbody><tr><td>Client1</td><td><code>admin</code></td><td><code>password</code></td></tr></tbody>
+          </table>
+          <div class="btn-row">
+            <!-- TODO: replace href with the link to the .ova file -->
+            <a class="btn btn-primary" href="#" id="ova-link">Download the VM (.ova)</a>
+          </div>
+        </article>
+
+        <!-- Option 2: Academic Cloud -->
+        <article class="card option" id="cloud">
+          <span class="num">2</span>
+          <h3>Run in the Academic Cloud</h3>
+          <p class="best">Nothing to install. Runs in your web browser.</p>
+          <ol>
+            <li>Go to the Academic Cloud page at the University of South Carolina using the button below.</li>
+            <li>Submit a request for access. Universities, instructors, and students can all request access.</li>
+            <li>Once your access is approved, log in and open the lab environment for the chapter you are working on.</li>
+            <li>Follow the lab manual from the book. All required material is already set up.</li>
+          </ol>
+          <p class="note">Academic Cloud access is offered for a fee and lasts six months. Instructors can request access for a whole class.</p>
+          <div class="btn-row" style="margin-top: 1.25rem;">
+            <a class="btn btn-primary" href="https://research.cec.sc.edu/cyberinfra" target="_blank" rel="noopener">Request Academic Cloud Access</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Labs Included</h2>
+      <p class="section-sub">The labs follow the chapters of the book.</p>
+      <div class="card">
+        <ul class="labs">
+          <li class="ch">Chapter 1</li>
+          <li>Lab 1: Introduction to Mininet</li>
+          <li>Lab 2: Introduction to FRR</li>
+          <li>Lab 3: Introduction to BGP</li>
+          <li class="ch">Chapter 2</li>
+          <li>Lab 4: Route Redistribution between BGP and OSPF</li>
+          <li>Lab 5: Route Redistribution between BGP and IS-IS</li>
+          <li>Lab 6: Configuring BGP with Default Route</li>
+          <li class="ch">Chapter 3</li>
+          <li>Lab 7: Using AS_PATH BGP Attribute</li>
+          <li>Lab 8: Configuring IBGP and EBGP Sessions, Local Preference, and MED</li>
+          <li class="ch">Chapter 4</li>
+          <li>Lab 9: IBGP, Next Hop and Full Mesh Topology</li>
+          <li>Lab 10: BGP Route Reflection</li>
+          <li>Lab 11: Configuring BGP Local Preference, and AS_PATH Prepending</li>
+          <li>Lab 12: Hot and Cold Potato Routing with BGP LOCAL_PREF Attribute</li>
+          <li>Lab 13: Configuring Local Preference on a Per Route Basis</li>
+          <li class="ch">Chapter 5</li>
+          <li>Lab 14: BGP Well-Known Communities</li>
+          <li>Lab 15: BGP Custom-Defined Communities</li>
+          <li class="ch">Chapter 6</li>
+          <li>Lab 16: Configuring Multiprotocol BGP</li>
+          <li>Lab 17: Introduction to MPLS</li>
+          <li>Lab 18: Label Distribution Protocol (LDP)</li>
+          <li>Lab 19: Virtual Routing and Forwarding (VRF)</li>
+          <li>Lab 20: MPLS Layer 3 VPN using MP-BGP</li>
+          <li>Lab 21: Ethernet VPN (EVPN) using MP-BGP</li>
+          <li class="ch">Chapter 7</li>
+          <li>Lab 22: IP Spoofing and Mitigation Techniques</li>
+          <li>Lab 23: BGP Hijacking</li>
+          <li>Lab 24: BGP Authentication</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Need Help?</h2>
+      <div class="card">
+        <p style="margin:0;">If you have trouble setting up the virtual machine or getting Academic Cloud access, please <a class="js-email" href="index.html#contact">email me</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>© <span id="year"></span> Ali AlSabeh · BGP Book Labs</div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+  <script src="email.js"></script>
+</body>
+</html>
